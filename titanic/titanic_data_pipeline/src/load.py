@@ -1,9 +1,8 @@
 import os
 from pathlib import Path
 
-from sqlalchemy import create_engine, URL
 from dotenv import load_dotenv
-
+from sqlalchemy import URL, create_engine
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
@@ -15,9 +14,7 @@ def load_data_to_postgres(df):
     # Get database credentials
     required_vars = ["DB_USER", "DB_PASSWORD", "DB_HOST", "DB_PORT", "DB_NAME"]
 
-    missing_vars = [
-        var for var in required_vars if not os.getenv(var)
-    ]
+    missing_vars = [var for var in required_vars if not os.getenv(var)]
 
     if missing_vars:
         raise ValueError(
@@ -35,29 +32,29 @@ def load_data_to_postgres(df):
     )
 
     # Rename columns to match PostgreSQL schema
-    df = df.rename(columns={
-        "PassengerId": "passenger_id",
-        "Survived": "survived",
-        "Pclass": "pclass",
-        "Sex": "sex",
-        "Age": "age",
-        "SibSp": "sibsp",
-        "Parch": "parch",
-        "Ticket": "ticket",
-        "Fare": "fare",
-        "Embarked": "embarked",
-        "Deck": "deck",
-        "Title": "title",
-    })
+    df = df.rename(
+        columns={
+            "PassengerId": "passenger_id",
+            "Survived": "survived",
+            "Pclass": "pclass",
+            "Sex": "sex",
+            "Age": "age",
+            "SibSp": "sibsp",
+            "Parch": "parch",
+            "Ticket": "ticket",
+            "Fare": "fare",
+            "Embarked": "embarked",
+            "Deck": "deck",
+            "Title": "title",
+        }
+    )
 
     engine = create_engine(connection_url)
 
     try:
         with engine.begin() as connection:
             # Remove old records but preserve table structure
-            connection.exec_driver_sql(
-                "TRUNCATE TABLE public.passengers"
-            )
+            connection.exec_driver_sql("TRUNCATE TABLE public.passengers")
 
             # Insert new records
             df.to_sql(
