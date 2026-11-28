@@ -47,7 +47,7 @@ def clean_data(df):
 
     # Extract Title from Name
     if "Name" in df.columns:
-        df["Title"] = df["Name"].str.extract(r',\s*([^\.]*)\.')
+        df["Title"] = df["Name"].str.extract(r",\s*([^\.]*)\.")
         df = df.drop(columns=["Name"])
 
     # Standardize text columns without converting NaN to "nan"

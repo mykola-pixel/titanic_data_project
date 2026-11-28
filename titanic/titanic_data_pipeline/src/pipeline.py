@@ -1,8 +1,8 @@
 from pathlib import Path
 
 from src.extract import extract_data
-from src.transform import inspect_data, clean_data
 from src.load import load_data_to_postgres
+from src.transform import clean_data, inspect_data
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 PROCESSED_PATH = BASE_DIR / "data" / "processed" / "titanic_cleaned.csv"
@@ -47,4 +47,3 @@ def run_pipeline():
 
 if __name__ == "__main__":
     run_pipeline()
-    
